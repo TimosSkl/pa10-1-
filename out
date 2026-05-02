@@ -1,0 +1,77 @@
+; Symbol table GLOBAL
+; Function: Type.INT foo([<Type.INT: 2>])
+; Function: Type.INT main([])
+
+; Symbol table main
+; name a type Type.INT location -4
+; name b type Type.INT location -8
+
+; Symbol table foo
+; name a type Type.INT location 12
+
+.section .text
+;Current temp: 
+;IR Code: 
+MV fp, sp
+JR func_entry_main
+HALT
+
+func_entry_main:
+SW fp, 0(sp)
+MV fp, sp
+ADDI sp, sp, -8
+SW t0, -4(sp)
+SW t1, -8(sp)
+SW t2, -12(sp)
+SW t3, -16(sp)
+SW t4, -20(sp)
+SW t5, -24(sp)
+ADDI sp, sp, -24
+LI t0, 3
+SW t0, -4(fp)
+LW t2, -4(fp)
+SW t2, 0(sp)
+ADDI sp, sp, -4
+ADDI sp, sp, -4
+SW ra, 0(sp)
+ADDI sp, sp, -4
+JR func_entry_foo
+ADDI sp, sp, 4
+LW ra, 0(sp)
+ADDI sp, sp, 4
+LW t3, 0(sp)
+ADDI sp, sp, 4
+SW t3, -8(fp)
+LI t5, 0
+SW t5, 8(fp)
+J func_ret_main
+func_ret_main:
+ADDI sp, sp, 24
+LW t0, -4(sp)
+LW t1, -8(sp)
+LW t2, -12(sp)
+LW t3, -16(sp)
+LW t4, -20(sp)
+LW t5, -24(sp)
+MV sp, fp
+LW fp, 0(sp)
+RET
+
+func_entry_foo:
+SW fp, 0(sp)
+MV fp, sp
+ADDI sp, sp, 0
+SW t0, -4(sp)
+ADDI sp, sp, -4
+LW t0, 12(fp)
+SW t0, 8(fp)
+J func_ret_foo
+func_ret_foo:
+ADDI sp, sp, 4
+LW t0, -4(sp)
+MV sp, fp
+LW fp, 0(sp)
+RET
+
+
+.section .strings
